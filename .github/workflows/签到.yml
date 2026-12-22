@@ -1,0 +1,49 @@
+name: 网易云任务
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 北京时间 08:10 / 20:10（UTC 00:10 / 12:10）
+    - cron: '10 0,12 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: 检出配置
+        uses: actions/checkout@v4
+
+      - name: 安装 ncmm
+        env:
+          NCMM_VERSION: v1.3.2
+        run: |
+          set -euo pipefail
+          url="https://github.com/3899/ncmm/releases/download/${NCMM_VERSION}/ncmm_Linux_x86_64.tar.gz"
+          for i in 1 2 3 4 5; do
+            if curl -fL --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 300 -o /tmp/ncmm.tar.gz "$url"; then
+              break
+            fi
+            echo "下载重试 $i"; sleep 3
+          done
+          tar xzf /tmp/ncmm.tar.gz -C /tmp
+          install -m 755 /tmp/ncmm ./ncmm
+          ./ncmm version || true
+
+      - name: 写入登录凭据
+        env:
+          NCM_COOKIE: ${{ secrets.NCM_COOKIE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NCM_COOKIE:-}" ]; then
+            echo "::error::未配置 NCM_COOKIE"
+            exit 1
+          fi
+          printf '%s' "$NCM_COOKIE" > cookie.json
+          python3 -c "import json;json.load(open('cookie.json'));print('cookie.json 结构正确')"
+
+      - name: 执行任务
+        run: ./ncmm task
