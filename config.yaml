@@ -34,9 +34,9 @@ task:
     # 在批量执行中包含指定歌曲播放。
     playids: true
     # 在批量执行中包含音乐人每日签到与云豆领取。
-    musician-sign: true
+    musician-sign: false
     # 在批量执行中包含音乐人 VIP 月度进阶，可能耗时较长。
-    musician-vip: true
+    musician-vip: false
     # 在批量执行中包含每日推歌与抽奖（动态生成 checkToken）。
     daily-song-share: false
     # 在批量执行中包含黑胶会员赠送与领取；网页版 Cookie 也可领取。
