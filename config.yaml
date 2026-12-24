@@ -32,7 +32,7 @@ task:
     # 在批量执行中包含日常一键签到。
     sign: true
     # 在批量执行中包含指定歌曲播放。
-    playids: true
+    playids: false
     # 在批量执行中包含音乐人每日签到与云豆领取。
     musician-sign: false
     # 在批量执行中包含音乐人 VIP 月度进阶，可能耗时较长。
@@ -40,7 +40,7 @@ task:
     # 在批量执行中包含每日推歌与抽奖（动态生成 checkToken）。
     daily-song-share: false
     # 在批量执行中包含黑胶会员赠送与领取；网页版 Cookie 也可领取。
-    vip-member-gift: true
+    vip-member-gift: false
     # 在批量执行中包含乐迷团日常打卡。
     fansgroup: false
     # 在批量执行中包含公共图文笔记发布任务。
@@ -92,45 +92,45 @@ sign:
         # 浏览会员中心。
         enableViewVipCenter: true
         # 点赞评论和动态。
-        enableLikeComment: true
+        enableLikeComment: false
         # 探索小众歌曲，约需 7 分钟。
-        enableListenIndie: true
+        enableListenIndie: false
         # 预约新歌领取云贝。
-        enableReserve: true
+        enableReserve: false
         # 预约明日奖励升级（观看 source=503 激励视频提高次日预约金额，默认关闭）。
         enableReserveUpgrade: false
         # 领取定时宝箱（倒计时结束后领取，默认关闭）。
         enableTreasureChest: false
         # 关注歌手。
-        enableFollowArtist: true
+        enableFollowArtist: false
         # 红心歌曲。
-        enableLikeSong: true
+        enableLikeSong: false
         # 收藏歌曲。
-        enableCollectSong: true
+        enableCollectSong: false
         # 使用 note 素材发布图文动态。
-        enablePublishNote: true
+        enablePublishNote: false
         # 分享歌曲。
-        enableShareSong: true
+        enableShareSong: false
         # 播放日推歌曲，约需 31～45 分钟，默认关闭。
         enablePlayDailyRecommend: false
         # 播放日推歌曲使用的播放引擎："" 继承 playids，legacy=旧版逻辑，web=独立 Web 浏览器播放引擎，macos=独立 macOS 2.3.21 播放引擎。
         playDailyRecommendMode: ""
         # 自动领取时段红包雨（每天5个时段：00:00-11:59/12:00-15:59/16:00-19:59/20:00-21:59/22:00-23:59，每时段最多6次，自动选最高云贝档，默认关闭）。
-        enableRedPacket: true
+        enableRedPacket: false
         # 自动执行刮刮乐/好运翻卡/扭蛋抽奖（消耗当前可用次数，自动捕捉阶梯奖励，默认关闭）。
-        enableLottery: true
+        enableLottery: false
         # 每个抽奖活动单轮最多抽奖次数（1～30）。
         lotteryMaxDraws: 30
         # 完整广告协议循环补足三活动抽奖次数（刮刮乐+1/翻卡+3/扭蛋+1，默认关闭）。
-        enableLotteryWatchVideo: true
+        enableLotteryWatchVideo: false
         # 三活动使用独立会话并发领取次数（易触发 code=2002 广告频控，建议关闭，默认关闭）。
         lotteryChanceParallel: false
         # 完整广告协议执行看视频赚云贝（按服务端阶梯逐阶领取并核验流水，默认关闭）。
-        enableWatchVideoYunbei: true
+        enableWatchVideoYunbei: false
         # 看视频赚云贝单轮最大阶数（1～50）。
         videoMaxStages: 50
         # 每笔云贝基础奖励到账后自动执行广告翻倍与阶梯续领（耗时较长，默认关闭）。
-        enableAdDouble: true
+        enableAdDouble: false
         # 单笔奖励后最多续领广告翻倍层数（1～50，仅在 enableAdDouble=true 时生效）。
         adMaxLayers: 50
 # 独立 Web 播放引擎通用参数（仅当任务 playMode 设为 web 时生效）
